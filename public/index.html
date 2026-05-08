@@ -75,6 +75,40 @@
       // var p2 = Child(Person,'李四',22)
       // console.log(p2.__proto__ == Person.prototype)
       // p2.sayHello();
+
+      function _inherit(sub,subClass){
+        function _fn(){};
+        //将空函数的原型  指向父类的实例
+        //这样的话 就继承了 父类上的原型方法了
+        //只继承原型  不执行构造函数
+        //只关联原型 不运行构造方法
+        _fn.prototype = subClass.prototype;
+        sub.prototype = new _fn();
+        sub.prototype.constructor = sub;
+      }
+
+      function Person(name){
+        this.name = name;
+        this.say = function(){
+          console.log(this.name+'会说话')
+        }
+      }
+      Person.prototype.run = function(){
+        console.log(this.name+'会跑')
+      }
+
+      function Zs(name){
+        //继承父类的属性
+        Person.call(this,name)
+      }
+      _inherit(Zs,Person)
+      var zs = new Zs('张三的技能：')
+      console.log(zs.run())
+      console.log(zs.constructor)
+
+      var p = new Person('我是父亲')
+      console.log(p.run())
+      console.log(p.constructor)
     </script>
   </body>
 </html>
